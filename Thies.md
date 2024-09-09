@@ -12,21 +12,36 @@
 
 
 ## communication 
+
+### find out the ID
+'''In order to communicate successfully with the Thies it is important to find out under which ID the device has previously been setup, since it only responds to messages addressed to its ID''' 
+
+In order to do so, one terminal window shall be following the output of the `/dev/ttyAMC0 port`: `tail -f /dev/ttyACM0`
+
+And on another, we can send requests for say, getting Serial Number of the device, the ID we expect the Thies to have been set to. And look at the `tail` window to see if there is a response
+
+* ID 00 get SN: `echo -en "00SN\r" > /dev/ttyACM0`
+* ID 01 get SN: `echo -en "01SN\r" > /dev/ttyACM0`
+* ID 06 get SN: `echo -en "06SN\r" > /dev/ttyACM0`
+
+If we identify correctly the Thies ID, we can set it to the ID we want to be in, as described in the following section
+
+### setting new ID  
 To communicate with the Thies the command construction is in the format:
 
 `{ID number}{Command code}{Parameter number as a 5 digit number}{Carriage return}`
 
 To alter the settings on the Thies, firstly it needs to be placed in configuration mode. The command to do this (for an instrument with an ID of 61):
 
-`61KY00001\r`  ie `echo -en "61KY00001\r" > /dev/ttyACM0` 
+`01KY00001\r`  ie `echo -en "01KY00001\r" > /dev/ttyACM0` 
 
 The Thies will reply:
 
-`!61KY00001/r`
+`!01KY00001/r`
 
 After this the required command can be sent to the instrument. To change the ID for example to 22, the following code can be sent:
 
-`61ID00022\r` ie `echo -en "61ID00022\r" > /dev/ttyACM0` 
+`01ID00022\r` ie `echo -en "01ID00022\r" > /dev/ttyACM0` 
 
 After changing the ID, the next command will start with the new ID number. AS an example to request the telegram with the new ID the following command would be used:
 
