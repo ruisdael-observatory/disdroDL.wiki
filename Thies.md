@@ -47,6 +47,9 @@ After changing the ID, the next command will start with the new ID number. AS an
 
 `22TR00004\r`
 
+
+
+
 # Debug Serial connection
 
 
