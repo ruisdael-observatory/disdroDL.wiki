@@ -14,7 +14,7 @@
 ## communication 
 
 ### find out the ID
-'''In order to communicate successfully with the Thies it is important to find out under which ID the device has previously been setup, since it only responds to messages addressed to its ID''' 
+**In order to communicate successfully with the Thies it is important to find out under which ID the device has previously been setup, since it only responds to messages addressed to its ID**
 
 In order to do so, one terminal window shall be following the output of the `/dev/ttyAMC0 port`: `tail -f /dev/ttyACM0`
 
