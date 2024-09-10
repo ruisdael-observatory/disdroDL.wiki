@@ -11,9 +11,9 @@
 * device: `/dev/ttyACM0`
 
 
-## communication 
+## Serial communication 
 
-### find out the ID
+### find out the Thies ID
 **In order to communicate successfully with the Thies it is important to find out under which ID the device has previously been setup, since it only responds to messages addressed to its ID**
 
 In order to do so, one terminal window shall be following the output of the `/dev/ttyAMC0 port`: `tail -f /dev/ttyACM0`
@@ -26,7 +26,7 @@ And on another, we can send requests for say, getting Serial Number of the devic
 
 If we identify correctly the Thies ID, we can set it to the ID we want to be in, as described in the following section
 
-### setting new ID  
+### setting new ID to the Thies
 To communicate with the Thies the command construction is in the format:
 
 `{ID number}{Command code}{Parameter number as a 5 digit number}{Carriage return}`
