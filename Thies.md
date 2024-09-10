@@ -14,17 +14,17 @@
 ## Serial communication 
 
 ### find out the Thies ID
-**In order to communicate successfully with the Thies it is important to find out under which ID the device has previously been setup, since it only responds to messages addressed to its ID**
+**In order to communicate successfully with the Thies it is important to set its ID, according to `sensor_name:` value in [configs_netcdf/](configs_netcdf/)** For instance
 
-In order to do so, one terminal window shall be following the output of the `/dev/ttyAMC0 port`: `tail -f /dev/ttyACM0`
+* [configs_netcdf/config_THIES_001_CABAUW.yml](configs_netcdf/config_THIES_005_CABAUW.yml) `sensor_name: 'THIES001'` requires the Thies to be set to ID `01`
+* [configs_netcdf/config_THIES_005_CABAUW.yml](configs_netcdf/config_THIES_005_CABAUW.yml) `sensor_name: 'THIES005'` requires the Thies to be set to ID `05`
 
-And on another, we can send requests for say, getting Serial Number of the device, the ID we expect the Thies to have been set to. And look at the `tail` window to see if there is a response
+In order to do so, on a terminal window, we shall follow the output of the `/dev/ttyAMC0 port`: `tail -f /dev/ttyACM0`. And on another, we can send requests for say, getting Serial Number of the device. If the ID is correct, expect the `tail` window to print a response. If that is not the Thies ID, there won't be a response
 
 * ID 00 get SN: `echo -en "00SN\r" > /dev/ttyACM0`
 * ID 01 get SN: `echo -en "01SN\r" > /dev/ttyACM0`
 * ID 06 get SN: `echo -en "06SN\r" > /dev/ttyACM0`
 
-If we identify correctly the Thies ID, we can set it to the ID we want to be in, as described in the following section
 
 ### setting new ID to the Thies
 To communicate with the Thies the command construction is in the format:
@@ -33,19 +33,19 @@ To communicate with the Thies the command construction is in the format:
 
 To alter the settings on the Thies, firstly it needs to be placed in configuration mode. The command to do this (for an instrument with an ID of 61):
 
-`01KY00001\r`  ie `echo -en "01KY00001\r" > /dev/ttyACM0` 
+`01KY00001\r`  ie `echo -en "01KY00001\r" > /dev/ttyACM0` here the Thies with ID `01` is set in conf mode
 
 The Thies will reply:
 
 `!01KY00001/r`
 
-After this the required command can be sent to the instrument. To change the ID for example to 22, the following code can be sent:
+After this the required command can be sent to the instrument. To change the ID for example to 05, the following code can be sent:
 
-`01ID00022\r` ie `echo -en "01ID00022\r" > /dev/ttyACM0` 
+`01ID00005\r` ie `echo -en "01ID00005\r" > /dev/ttyACM0` 
 
 After changing the ID, the next command will start with the new ID number. AS an example to request the telegram with the new ID the following command would be used:
 
-`22TR00004\r`
+`05TR00004\r`
 
 
 
